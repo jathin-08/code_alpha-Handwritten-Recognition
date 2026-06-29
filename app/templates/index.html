@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Character Recognition</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-signature gradient-text-icon"></i>
+                <h1>Antigravity<span class="highlight">Recognize</span></h1>
+            </div>
+            <p class="subtitle">Real-time Handwritten Character Recognition utilizing Deep Convolutional Neural Networks</p>
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Side: Interactive Input Panel -->
+            <section class="card input-card">
+                <div class="tab-headers">
+                    <button class="tab-btn active" id="btn-draw" onclick="switchTab('draw')">
+                        <i class="fa-solid fa-paintbrush"></i> Draw Character
+                    </button>
+                    <button class="tab-btn" id="btn-upload" onclick="switchTab('upload')">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Image
+                    </button>
+                </div>
+
+                <div class="tab-contents">
+                    <!-- Tab 1: Drawing Canvas -->
+                    <div class="tab-content active" id="content-draw">
+                        <div class="canvas-container">
+                            <canvas id="drawing-canvas" width="280" height="280"></canvas>
+                            <div class="canvas-instructions">Draw a letter (A-Z) or digit (0-9) inside the box</div>
+                        </div>
+                        <div class="canvas-controls">
+                            <button class="btn btn-secondary" onclick="clearCanvas()">
+                                <i class="fa-solid fa-trash-can"></i> Clear Board
+                            </button>
+                            <button class="btn btn-primary" onclick="predictDrawing()">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Recognize
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Upload Area -->
+                    <div class="tab-content" id="content-upload">
+                        <div class="upload-dropzone" id="dropzone" onclick="triggerFileInput()">
+                            <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg" onchange="handleFileSelect(event)">
+                            <div class="dropzone-content">
+                                <i class="fa-solid fa-images dropzone-icon"></i>
+                                <h3>Drag & Drop Image Here</h3>
+                                <p>Supports PNG, JPG, JPEG (will be autoprocessed)</p>
+                                <span class="btn-browse">Browse Files</span>
+                            </div>
+                            <div class="preview-container" id="preview-container" style="display: none;">
+                                <img id="upload-preview" src="#" alt="Upload Preview">
+                                <button class="btn-remove-preview" onclick="removeUpload(event)">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="upload-controls">
+                            <button class="btn btn-primary" id="btn-predict-upload" onclick="predictUpload()" disabled>
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Recognize Uploaded Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Results Display Panel -->
+            <section class="card results-card">
+                <h2 class="card-title"><i class="fa-solid fa-square-poll-vertical text-indigo"></i> Prediction Results</h2>
+                
+                <div class="result-placeholder" id="result-placeholder-view">
+                    <i class="fa-solid fa-brain-circuit pulse-icon"></i>
+                    <p>Draw or upload a character and click <strong>Recognize</strong> to see the results</p>
+                </div>
+
+                <div class="results-layout" id="results-display-view" style="display: none;">
+                    
+                    <!-- Prediction Hero (Highest probability) -->
+                    <div class="prediction-hero-box">
+                        <div class="prediction-large" id="primary-char">-</div>
+                        <div class="prediction-details">
+                            <span class="label">Detected Character</span>
+                            <h3 class="confidence-badge" id="primary-confidence">0.00%</h3>
+                        </div>
+                    </div>
+
+                    <!-- Top Probabilities breakdown -->
+                    <div class="probabilities-section">
+                        <h4>Probability Breakdown</h4>
+                        <div class="probs-list" id="probability-bars-container">
+                            <!-- Bars loaded dynamically -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Recent Predictions List -->
+                <div class="recent-predictions">
+                    <h4><i class="fa-solid fa-history"></i> Recent Detections</h4>
+                    <ul class="history-list" id="history-list-items">
+                        <li class="empty-history">No predictions run yet</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Handwritten Character Recognition &copy; 2026. Made with <i class="fa-solid fa-heart text-danger"></i> & Keras CNN</p>
+        </footer>
+    </div>
+
+    <!-- Script Resource -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

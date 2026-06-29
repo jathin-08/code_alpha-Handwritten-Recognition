@@ -1,0 +1,7 @@
+=== Model Architecture (Scikit-Learn MLPClassifier) ===
+Hidden Layers: (256, 128)
+Activation Function: relu
+Optimizer (Solver): adam
+Batch Size: 32
+Initial Learning Rate: 0.001
+Early Stopping Enabled: True
